@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektrikli Araçlar — Final</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --accent:#6d9dfb; --accent2:#17d1a1; --muted:#98a0ba; }
+*{box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;margin:0;background:linear-gradient(180deg,#091029 0%,#0f172a 100%);color:#e6eef8}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));backdrop-filter:blur(8px)}
+h1{margin:0;font-size:18px}
+.controls{display:flex;gap:10px;align-items:center}
+.controls select, .controls button{padding:10px 12px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:600;cursor:pointer}
+main{max-width:1200px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.car-card{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.06);border-radius:14px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.car-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(3,10,34,0.6)}
+.img-wrap{height:170px;overflow:hidden;background:#000}
+.img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:12px}
+.price{color:var(--muted);margin:6px 0}
+button{background:linear-gradient(135deg,var(--accent2),var(--accent));padding:8px 10px;border-radius:10px;border:none;color:#fff;font-weight:700;cursor:pointer}
+#compare-box{position:fixed;left:16px;right:16px;bottom:18px;padding:12px;background:linear-gradient(90deg,rgba(13,22,44,0.9),rgba(10,18,36,0.9));border-radius:12px;display:none;align-items:center;justify-content:space-between;gap:10px}
+.compare-list{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#0e1830;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.06)}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6)}
+.panel{background:linear-gradient(180deg,#f7f9ff,#eef3ff);color:#101828;padding:18px;border-radius:12px;width:min(1100px,96%);max-height:80vh;overflow:auto}
+.panel table{width:100%;border-collapse:collapse;margin-top:8px}
+.panel th,.panel td{border:1px solid #d6d9e6;padding:8px;text-align:center}
+footer{text-align:center;padding:20px;color:#98a0ba}
+.download-btn{display:inline-block;margin-top:8px;padding:10px 14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:10px;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>⚡ EV Türkiye — Fiyat & Özellikler</h1></div>
+  <div class="controls">
+    <select id="brandSelect" onchange="filterBrand()">
+      <option value="all">Tüm Markalar</option>
+      <option value="Tesla">Tesla</option>
+      <option value="Togg">Togg</option>
+      <option value="BYD">BYD</option>
+      <option value="MINI">MINI</option>
+      <option value="Mercedes‑Benz">Mercedes‑Benz</option>
+      <option value="KG Mobility">KG Mobility</option>
+      <option value="Opel">Opel</option>
+      <option value="Citroën">Citroën</option>
+      <option value="Hyundai">Hyundai</option>
+      <option value="Kia">Kia</option>
+      <option value="Volkswagen">Volkswagen</option>
+      <option value="BMW">BMW</option>
+      <option value="Peugeot">Peugeot</option>
+      <option value="Renault">Renault</option>
+    </select>
+    <button onclick="toggleTheme()">🌙</button>
+    <button onclick="toggleLang()">TR / EN</button>
+    <button onclick="downloadPage()">📥 İndir</button>
+  </div>
+</header>
+
+<main id="cards">
+
+    <div class="car-card" data-brand="Tesla" data-name="Tesla Model Y">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Tesla_Model_Y_parked%2C_front_driver_side.jpg" alt="Tesla Model Y"></div>
+      <div class="info">
+        <h3>Tesla Model Y</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> Arkadan İtiş – 2.305.500 TL; Long Range – 3.998.400 TL; Performance – 4.418.400 TL — <a href="https://www.tesla.com/tr_TR/modely/design" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: 455–533 km; Batarya: ~60–78 kWh; Güç: 160–378 kW; 0–100: 3.7–7.5 s; Maks: 217–250 km/s; Şarj: DC 170–250 kW; %10–80 ≈ 25–30 dk</p>
+        <button onclick="addToCompare('Tesla Model Y')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Togg" data-name="Togg T10X">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/9/94/TOGG_T10X_front_red.jpg" alt="Togg T10X"></div>
+      <div class="info">
+        <h3>Togg T10X</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> Standart – 1.862.000 TL; Uzun – 2.172.000 TL; V2 Uzun – 2.363.000 TL — <a href="https://www.togg.com.tr/urunler/t10x" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: 314–523 km; Batarya: 52.4/88.5 kWh; Güç: 160–320 kW; 0–100: 4.8–7.6 s; Maks: 185–200 km/s; Şarj: DC up to 180 kW; %20–80 ≈ 28 dk</p>
+        <button onclick="addToCompare('Togg T10X')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="BYD" data-name="BYD ATTO 3">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ac/BYD_Atto_3.jpg" alt="BYD ATTO 3"></div>
+      <div class="info">
+        <h3>BYD ATTO 3</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~2.079.000 TL — <a href="https://www.bydauto.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~420 km; Batarya: 60.5 kWh; Güç: 150 kW; 0–100: ~7.3 s; Maks: 160 km/s; Şarj: DC 88 kW; %30–80 ≈ 28–35 dk</p>
+        <button onclick="addToCompare('BYD ATTO 3')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="MINI" data-name="MINI Countryman Electric">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Mini_Countryman_E_%28U25%29_IMG_7050.jpg" alt="MINI Countryman Electric"></div>
+      <div class="info">
+        <h3>MINI Countryman Electric</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~1.927.300 TL — <a href="https://www.mini.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~462 km; Batarya: ~64 kWh; Güç: 150–230 kW; 0–100: ~5.6–8.6 s; Maks: 180–200 km/s; Şarj: DC 130 kW; %10–80 ≈ 29 dk</p>
+        <button onclick="addToCompare('MINI Countryman Electric')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Mercedes‑Benz" data-name="Mercedes‑Benz EQB">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Benz_EQB_front.jpg" alt="Mercedes‑Benz EQB"></div>
+      <div class="info">
+        <h3>Mercedes‑Benz EQB</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> 2.628.000 TL – 3.413.500 TL — <a href="https://www.mercedes-benz.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~397–463 km; Batarya: 73.9 kWh; Güç: 140–215 kW; 0–100: 6.2–8.9 s; Maks: 160 km/s; Şarj: DC 100 kW; %10–80 ≈ 32 dk</p>
+        <button onclick="addToCompare('Mercedes‑Benz EQB')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="KG Mobility" data-name="KG Mobility Torres EVX">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/3/39/SsangYong_Torres_EVX_2023.jpg" alt="KG Mobility Torres EVX"></div>
+      <div class="info">
+        <h3>KG Mobility Torres EVX</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~2.378.700 TL (4x2) — <a href="https://www.kgm-motors.co.uk" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~370–400 km; Batarya: 73.4 kWh; Güç: 152 kW; 0–100: ~8.1 s; Maks: 175 km/s; Şarj: DC ~120 kW; %20–80 ≈ 33 dk</p>
+        <button onclick="addToCompare('KG Mobility Torres EVX')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Opel" data-name="Opel Frontera Electric">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Opel_Frontera_Electric_2024.jpg" alt="Opel Frontera Electric"></div>
+      <div class="info">
+        <h3>Opel Frontera Electric</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~1.345.000 TL – 1.526.000 TL — <a href="https://www.opel.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~240–408 km; Batarya: 44/54 kWh; Güç: 83–100 kW; 0–100: ~12.1 s; Maks: 150 km/s; Şarj: DC 100 kW; %20–80 ≈ 30 dk</p>
+        <button onclick="addToCompare('Opel Frontera Electric')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Citroën" data-name="Citroën ë‑C3">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Citroen_e-C3_2023.jpg" alt="Citroën ë‑C3"></div>
+      <div class="info">
+        <h3>Citroën ë‑C3</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~1.099.900 TL — <a href="https://www.citroen.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~300 km; Batarya: 44 kWh; Güç: 83 kW; 0–100: ~10.4 s; Maks: 135 km/s; Şarj: DC 100 kW; %20–80 ≈ 26 dk</p>
+        <button onclick="addToCompare('Citroën ë‑C3')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Hyundai" data-name="Hyundai IONIQ 6">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/2/27/2023_Hyundai_Ioniq_6_Ultimate_AWD_Front.jpg" alt="Hyundai IONIQ 6"></div>
+      <div class="info">
+        <h3>Hyundai IONIQ 6</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~3.398.900 TL — <a href="https://www.hyundai.com/tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~519–614 km; Batarya: 77.4 kWh; Güç: 168–239 kW; 0–100: 5.1–7.4 s; Maks: 185 km/s; Şarj: 800V DC 233 kW; %10–80 ≈ 18 dk</p>
+        <button onclick="addToCompare('Hyundai IONIQ 6')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Hyundai" data-name="Hyundai IONIQ 5">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Hyundai_Ioniq_5_IMG_4642.jpg" alt="Hyundai IONIQ 5"></div>
+      <div class="info">
+        <h3>Hyundai IONIQ 5</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~1.804.000 TL — <a href="https://www.hyundai.com/tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~384–507 km; Batarya: 58/77.4 kWh; Güç: 125–239 kW; 0–100: 5.1–8.5 s; Maks: 185 km/s; Şarj: 800V DC 233 kW; %10–80 ≈ 18 dk</p>
+        <button onclick="addToCompare('Hyundai IONIQ 5')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="BYD" data-name="BYD Dolphin">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/BYD_Dolphin.jpg" alt="BYD Dolphin"></div>
+      <div class="info">
+        <h3>BYD Dolphin</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> 1.664.000 TL – 1.789.000 TL — <a href="https://www.bydauto.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~340–427 km; Batarya: 45/60 kWh; Güç: 70–150 kW; 0–100: 7–12 s; Maks: 160 km/s; Şarj: DC 60–88 kW; %30–80 ≈ 26 dk</p>
+        <button onclick="addToCompare('BYD Dolphin')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Volkswagen" data-name="Volkswagen ID.4">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/VW_ID.4_cropped.jpg" alt="Volkswagen ID.4"></div>
+      <div class="info">
+        <h3>Volkswagen ID.4</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~2.271.000 TL — <a href="https://www.vw.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~354–455 km; Batarya: 52/77 kWh; Güç: 125–220 kW; 0–100: 6.2–9.0 s; Maks: 160 km/s; Şarj: DC 125–170 kW; %10–80 ≈ 30 dk</p>
+        <button onclick="addToCompare('Volkswagen ID.4')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Kia" data-name="Kia EV3">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/2024_Kia_EV3_front.jpg" alt="Kia EV3"></div>
+      <div class="info">
+        <h3>Kia EV3</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~2.080.000 TL (std) — <a href="https://www.kia.com/tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~410–560 km (beklenen); Batarya: 58/81 kWh; Güç: 150–220 kW; 0–100: ~7 s; Maks: 185 km/s; Şarj: DC 128 kW; %10–80 ≈ 30 dk</p>
+        <button onclick="addToCompare('Kia EV3')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="BMW" data-name="BMW iX1">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/0/08/BMW_iX1_eDrive20.jpg" alt="BMW iX1"></div>
+      <div class="info">
+        <h3>BMW iX1</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~2.050.000 TL — <a href="https://www.bmw.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~430–475 km; Batarya: 64.7 kWh; Güç: 150–230 kW; 0–100: 5.6–8.6 s; Maks: 180–200 km/s; Şarj: DC 130 kW; %10–80 ≈ 29 dk</p>
+        <button onclick="addToCompare('BMW iX1')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Peugeot" data-name="Peugeot e-3008">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Peugeot_e-3008_2024.jpg" alt="Peugeot e-3008"></div>
+      <div class="info">
+        <h3>Peugeot e-3008</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~2.5M TL (model/versiyona göre) — <a href="https://www.peugeot.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~525–700 km; Batarya: 73/98 kWh; Güç: 157–240 kW; 0–100: ~6–8 s; Maks: 180 km/s; Şarj: DC 160 kW; %20–80 ≈ 30 dk</p>
+        <button onclick="addToCompare('Peugeot e-3008')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Opel" data-name="Opel e-Grandland">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Opel_Grandland_2021_IMG_0112.jpg" alt="Opel e-Grandland"></div>
+      <div class="info">
+        <h3>Opel e-Grandland</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~2.1M TL — <a href="https://www.opel.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~525 km; Batarya: 73 kWh; Güç: 157 kW; 0–100: ~8.9 s; Maks: 170 km/s; Şarj: DC 160 kW; %20–80 ≈ 30 dk</p>
+        <button onclick="addToCompare('Opel e-Grandland')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="BMW" data-name="BMW i4">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/3/36/2021_BMW_i4_M50_Fast_Charging.jpg" alt="BMW i4"></div>
+      <div class="info">
+        <h3>BMW i4</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~3.0M TL — <a href="https://www.bmw.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~491–589 km; Batarya: 66/81 kWh; Güç: 210–400 kW; 0–100: 3.9–6.0 s; Maks: 190–225 km/s; Şarj: DC 205 kW; %10–80 ≈ 31 dk</p>
+        <button onclick="addToCompare('BMW i4')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Renault" data-name="Renault Megane E‑Tech">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/3/39/Renault_Megane_E-Tech_Electric_IMG_6107.jpg" alt="Renault Megane E‑Tech"></div>
+      <div class="info">
+        <h3>Renault Megane E‑Tech</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~1.651.000 TL – 1.781.000 TL — <a href="https://www.renault.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~450–468 km; Batarya: 60 kWh; Güç: 160 kW; 0–100: ~7.4 s; Maks: 160 km/s; Şarj: DC 130 kW; %15–80 ≈ 30 dk</p>
+        <button onclick="addToCompare('Renault Megane E‑Tech')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Peugeot" data-name="Peugeot e-2008">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/0/09/2023_Peugeot_e-2008_GT_PureTech.jpg" alt="Peugeot e-2008"></div>
+      <div class="info">
+        <h3>Peugeot e-2008</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~1.2M TL — <a href="https://www.peugeot.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~406 km; Batarya: 50 kWh; Güç: 115 kW; 0–100: ~8.5–9.0 s; Maks: 150 km/s; Şarj: DC 100 kW; %20–80 ≈ 30 dk</p>
+        <button onclick="addToCompare('Peugeot e-2008')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Hyundai" data-name="Hyundai Kona Electric">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Hyundai_Kona_Electric_2023.jpg" alt="Hyundai Kona Electric"></div>
+      <div class="info">
+        <h3>Hyundai Kona Electric</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~1.1M TL — <a href="https://www.hyundai.com/tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~377–514 km; Batarya: 48.4/65.4 kWh; Güç: 114–160 kW; 0–100: ~7.8–8.8 s; Maks: 167–172 km/s; Şarj: DC 100 kW; %10–80 ≈ 41 dk</p>
+        <button onclick="addToCompare('Hyundai Kona Electric')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="BYD" data-name="BYD Seal-U">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/BYD_Seal_U_2023.jpg" alt="BYD Seal-U"></div>
+      <div class="info">
+        <h3>BYD Seal-U</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~2.2M TL — <a href="https://www.bydauto.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~420–500 km; Batarya: ~72–87 kWh; Güç: 160–230 kW; 0–100: ~7–8 s; Maks: 175 km/s; Şarj: DC 140 kW; %20–80 ≈ 28 dk</p>
+        <button onclick="addToCompare('BYD Seal-U')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Opel" data-name="Opel e-Mokka">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/1/18/2020_Opel_Mokka-e.jpg" alt="Opel e-Mokka"></div>
+      <div class="info">
+        <h3>Opel e-Mokka</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~900k–1.2M TL — <a href="https://www.opel.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~338–406 km; Batarya: 50 kWh; Güç: 100–115 kW; 0–100: ~9.2 s; Maks: 150 km/s; Şarj: DC 100 kW; %20–80 ≈ 30 dk</p>
+        <button onclick="addToCompare('Opel e-Mokka')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Peugeot" data-name="Peugeot e-308">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/2023_Peugeot_e-308.jpg" alt="Peugeot e-308"></div>
+      <div class="info">
+        <h3>Peugeot e-308</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~1.8M TL — <a href="https://www.peugeot.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~410–510 km; Batarya: 54 kWh; Güç: 115 kW; 0–100: ~8.7 s; Maks: 170 km/s; Şarj: DC 100 kW; %20–80 ≈ 30 dk</p>
+        <button onclick="addToCompare('Peugeot e-308')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Mercedes‑Benz" data-name="Mercedes‑Benz EQE">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Mercedes-Benz_EQE_350%2B_AMG_Line_%28V295%29_%E2%80%93_f_25052022.jpg" alt="Mercedes‑Benz EQE"></div>
+      <div class="info">
+        <h3>Mercedes‑Benz EQE</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~4.5M TL — <a href="https://www.mercedes-benz.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~567–669 km; Batarya: 90.6 kWh; Güç: 215–300 kW; 0–100: ~6.4–7.3 s; Maks: 210 km/s; Şarj: DC 170 kW; %10–80 ≈ 32 dk</p>
+        <button onclick="addToCompare('Mercedes‑Benz EQE')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Peugeot" data-name="Peugeot e-208">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/2024_Peugeot_e-208_GT.jpg" alt="Peugeot e-208"></div>
+      <div class="info">
+        <h3>Peugeot e-208</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~850k–1.1M TL — <a href="https://www.peugeot.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~410 km; Batarya: 50.8 kWh; Güç: 115 kW; 0–100: ~8.2 s; Maks: 150 km/s; Şarj: DC 100 kW; %20–80 ≈ 30 dk</p>
+        <button onclick="addToCompare('Peugeot e-208')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Citroën" data-name="Citroën e-C4">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/2021_Citroen_e-C4_Sense.jpg" alt="Citroën e-C4"></div>
+      <div class="info">
+        <h3>Citroën e-C4</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~1.0M–1.6M TL — <a href="https://www.citroen.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~420 km; Batarya: 50–54 kWh; Güç: 100–115 kW; 0–100: ~9.5–10 s; Maks: 150 km/s; Şarj: DC 100 kW; %20–80 ≈ 30 dk</p>
+        <button onclick="addToCompare('Citroën e-C4')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+    <div class="car-card" data-brand="Mercedes‑Benz" data-name="Mercedes‑Benz EQS">
+      <div class="img-wrap"><img src="https://upload.wikimedia.org/wikipedia/commons/5/52/Mercedes-Benz_EQS_580_4MATIC_AMG_Line_%28V297%29_%E2%80%93_f_13032022.jpg" alt="Mercedes‑Benz EQS"></div>
+      <div class="info">
+        <h3>Mercedes‑Benz EQS</h3>
+        <p class="price"><strong>Fiyat (Türkiye, tahmini):</strong> ~12M TL — <a href="https://www.mercedes-benz.com.tr" target="_blank" rel="noopener" style="color:#6d9dfb;">Kaynak</a></p>
+        <p>Menzil: ~585–782 km; Batarya: 108.4 kWh; Güç: 245–484 kW; 0–100: 3.8–6.2 s; Maks: 210–250 km/s; Şarj: DC 200 kW; %10–80 ≈ 31 dk</p>
+        <button onclick="addToCompare('Mercedes‑Benz EQS')">Karşılaştırmaya ekle</button>
+      </div>
+    </div>
+    
+</main>
+
+<div id="compare-box">
+  <div class="compare-list" id="compare-list"></div>
+  <div>
+    <button onclick="openCompare()">Karşılaştır</button>
+    <button onclick="clearCompare()">Temizle</button>
+  </div>
+</div>
+
+<div id="modal" class="modal" onclick="closeModal(event)">
+  <div class="panel" id="modalPanel" onclick="event.stopPropagation()">
+    <h2>Karşılaştırma</h2>
+    <div id="compareContent"></div>
+    <div style="text-align:right;margin-top:12px;"><button onclick="closeModal()">Kapat</button></div>
+  </div>
+</div>
+
+<footer>
+  © 2025 EV Türkiye • Veriler bilgilendirme amaçlıdır — güncel fiyatlar için kaynakları kontrol ediniz.<br>
+  <a class="download-btn" href="index_final.html" download>📥 Tam sayfayı indir</a>
+</footer>
+
+<script>
+let isDark = true;
+function toggleTheme(){ document.body.classList.toggle('light'); isDark = !isDark; }
+function toggleLang(){ alert('TR/EN dil değiştirici: Bu sürümde metinler TR. İngilizce çeviri isteğe göre eklenir.'); }
+function downloadPage(){
+  const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index_final.html';
+  a.click();
+}
+function filterBrand(){
+  const v = document.getElementById('brandSelect').value;
+  document.querySelectorAll('.car-card').forEach(c=>{
+    c.style.display = (v==='all' || c.getAttribute('data-brand')===v) ? '' : 'none';
+  });
+}
+
+const compareSet = new Set();
+function addToCompare(name){
+  if(compareSet.has(name)) return;
+  compareSet.add(name);
+  updateCompareBox();
+}
+function removeFromCompare(name){
+  compareSet.delete(name);
+  updateCompareBox();
+}
+function updateCompareBox(){
+  const box = document.getElementById('compare-box');
+  const list = document.getElementById('compare-list');
+  list.innerHTML = '';
+  compareSet.forEach(n=>{
+    const span = document.createElement('span'); span.className='pill'; span.textContent=n;
+    span.onclick = ()=>removeFromCompare(n);
+    list.appendChild(span);
+  });
+  box.style.display = compareSet.size>=2 ? 'flex' : 'none';
+}
+function clearCompare(){ compareSet.clear(); updateCompareBox(); document.getElementById('compareContent').innerHTML=''; }
+function openCompare(){
+  if(compareSet.size<2){ alert('Lütfen en az 2 araç seçin'); return; }
+  const names = Array.from(compareSet).slice(0,2);
+  const rows = ['Fiyat (TR)', 'Menzil (WLTP)', 'Batarya (kWh)', 'Güç', '0–100 (s)', 'Maks Hız (km/s)', 'Şarj (%10–80)'];
+  let html = '<table><tr><th>Özellik</th>';
+  names.forEach(n=> html += `<th>${n}</th>`);
+  html += '</tr>';
+  const data = {};
+  document.querySelectorAll('.car-card').forEach(c=>{
+    const name = c.getAttribute('data-name');
+    if(names.includes(name)){
+      data[name] = {
+        price: c.querySelector('.price')?.innerText || '-',
+        specs: c.querySelector('.info p:nth-of-type(2)')?.innerText || c.querySelector('.info p:nth-of-type(1)')?.innerText || '-',
+      };
+    }
+  });
+  rows.forEach(r=>{
+    html += `<tr><td>${r}</td>`;
+    names.forEach(n=>{
+      const v = data[n]?.specs || data[n]?.price || '-';
+      html += `<td>${v}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</table>';
+  document.getElementById('compareContent').innerHTML = html;
+  document.getElementById('modal').style.display = 'flex';
+}
+function closeModal(e){ document.getElementById('modal').style.display = 'none'; }
+</script>
+</body>
+</html>
